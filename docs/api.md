@@ -26,7 +26,9 @@
 
 *final class* — `rafalmasiarek\DashboardKitApi\Admin\ApiScopeRepository` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Admin/ApiScopeRepository.php#L18)
 
-Read/write access to the API scope dictionary table. Scopes follow the convention `category:action` (e.g. `notes:read`, `cron:run`). The `category` and `action` derived fields are computed on the fly from the stored `name` by splitting on the first colon.
+Read/write access to the API scope dictionary table.
+
+Scopes follow the convention `category:action` (e.g. `notes:read`, `cron:run`). The `category` and `action` derived fields are computed on the fly from the stored `name` by splitting on the first colon.
 
 | Property | Type | Visibility | Description |
 |---|---|---|---|
@@ -71,7 +73,9 @@ public function __construct(string $tblScopes)
 public function all(): array
 ```
 
-Return all scope rows enriched with derived category and action fields. Each returned item has the shape: id          (int) name        (string)  full name, e.g. 'notes:read' description (string|null) category    (string)  part before first colon, e.g. 'notes' action      (string)  part after first colon, e.g. 'read'; equals name when no colon
+Return all scope rows enriched with derived category and action fields.
+
+Each returned item has the shape: id          (int) name        (string)  full name, e.g. 'notes:read' description (string|null) category    (string)  part before first colon, e.g. 'notes' action      (string)  part after first colon, e.g. 'read'; equals name when no colon
 
 **Returns:** `array<int, array{id: int, name: string, description: string\|null, category: string, action: string}>`
 
@@ -88,7 +92,9 @@ Return all scope rows enriched with derived category and action fields. Each ret
 public function allGrouped(): array
 ```
 
-Return scopes grouped by category. Returns a dict keyed by category string, where each value is a list of scope rows (same shape as {@see all()}) that belong to that category.
+Return scopes grouped by category.
+
+Returns a dict keyed by category string, where each value is a list of scope rows (same shape as {@see all()}) that belong to that category.
 
 **Returns:** `array<string, array<int, array{id: int, name: string, description: string\|null, category: string, action: string}>>`
 
@@ -198,7 +204,9 @@ Derive category and action from a raw DB row and return the enriched shape.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Admin\UserScopeRepository` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Admin/UserScopeRepository.php#L18)
 
-Manages the many-to-many assignment of API scopes to users. A user may only create tokens with scopes that have been explicitly assigned to them by an administrator. Admins bypass this restriction when creating tokens from the admin panel.
+Manages the many-to-many assignment of API scopes to users.
+
+A user may only create tokens with scopes that have been explicitly assigned to them by an administrator. Admins bypass this restriction when creating tokens from the admin panel.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -261,7 +269,9 @@ Return all scope rows assigned to a user, enriched with name and description.
 public function setForUser(string $userId, array $scopeIds): void
 ```
 
-Replace all scope assignments for a user with the given set of scope IDs. Deletes existing assignments and inserts the new ones in a single transaction.
+Replace all scope assignments for a user with the given set of scope IDs.
+
+Deletes existing assignments and inserts the new ones in a single transaction.
 
 | Param | Type | Description |
 |---|---|---|
@@ -347,7 +357,9 @@ Wires the API token system into a Dashboard application.
 public static function register(App $app, ContainerInterface $container, array $config): void
 ```
 
-Register the API addon. Initializes the schema, wires all DI bindings, discovers admin/user modules, and registers admin UI routes, user UI routes, and versioned API routes.
+Register the API addon.
+
+Initializes the schema, wires all DI bindings, discovers admin/user modules, and registers admin UI routes, user UI routes, and versioned API routes.
 
 | Param | Type | Description |
 |---|---|---|
@@ -368,7 +380,9 @@ Register the API addon. Initializes the schema, wires all DI bindings, discovers
 private static function registerAdminRoutes(App $app, ContainerInterface $container, string $urlBasePath, string $adminPanelUrlPrefix): void
 ```
 
-Register admin UI routes for API token and scope management. All routes are protected by AuthMiddleware, CsrfMiddleware, and RoleMiddleware(['admin']). Routes are mounted directly on $app (not via module discovery) because Dashboard::registerRoutes() runs before ApiAddon::register().
+Register admin UI routes for API token and scope management.
+
+All routes are protected by AuthMiddleware, CsrfMiddleware, and RoleMiddleware(['admin']). Routes are mounted directly on $app (not via module discovery) because Dashboard::registerRoutes() runs before ApiAddon::register().
 
 | Param | Type | Description |
 |---|---|---|
@@ -390,7 +404,9 @@ Register admin UI routes for API token and scope management. All routes are prot
 private static function registerUserRoutes(App $app, ContainerInterface $container, string $urlBasePath): void
 ```
 
-Register user-facing routes for "My API Tokens". All routes are protected by AuthMiddleware and CsrfMiddleware. Revoke verifies that the token belongs to the current user before deleting.
+Register user-facing routes for "My API Tokens".
+
+All routes are protected by AuthMiddleware and CsrfMiddleware. Revoke verifies that the token belongs to the current user before deleting.
 
 | Param | Type | Description |
 |---|---|---|
@@ -411,7 +427,9 @@ Register user-facing routes for "My API Tokens". All routes are protected by Aut
 private static function registerApiRoutes(App $app, ContainerInterface $container, string $apiPrefix, OpenApiRegistry $openApiReg): void
 ```
 
-Discover modules with an 'api' key and mount versioned route groups. Route definition keys: scopes    — required Bearer token scopes openapi   — documentation metadata (summary, description, tags, deprecated) params    — path/query param declarations; drives type casting and OpenAPI parameters body      — JSON schema of the request body; drives OpenAPI requestBody responses — success schema and error codes; drives OpenAPI responses and runtime error map handler   — fn(array $params, mixed $body, ContainerInterface $c): array
+Discover modules with an 'api' key and mount versioned route groups.
+
+Route definition keys: scopes    — required Bearer token scopes openapi   — documentation metadata (summary, description, tags, deprecated) params    — path/query param declarations; drives type casting and OpenAPI parameters body      — JSON schema of the request body; drives OpenAPI requestBody responses — success schema and error codes; drives OpenAPI responses and runtime error map handler   — fn(array $params, mixed $body, ContainerInterface $c): array
 
 | Param | Type | Description |
 |---|---|---|
@@ -433,7 +451,9 @@ Discover modules with an 'api' key and mount versioned route groups. Route defin
 private static function castParams(array $args, array $query, array $paramDefs): array
 ```
 
-Cast path and query parameters to their declared types. Path params from Slim args are always included in the output; query params are included only when declared in $paramDefs. Declared params are cast to their 'type' ('integer', 'number', 'boolean', or 'string').
+Cast path and query parameters to their declared types.
+
+Path params from Slim args are always included in the output; query params are included only when declared in $paramDefs. Declared params are cast to their 'type' ('integer', 'number', 'boolean', or 'string').
 
 | Param | Type | Description |
 |---|---|---|
@@ -456,7 +476,11 @@ Cast path and query parameters to their declared types. Path params from Slim ar
 private static function buildApiResponse(ResponseInterface $res, array $result, array $responses, ?array $pagination): ResponseInterface
 ```
 
-Build a PSR-7 response from a declarative handler result. Success keys: 'data' (payload), 'http' (status, default 200), 'message' (default from HTTP phrase). Error keys:   'error' (symbolic code), 'message' (override), 'field', 'detail'. Error codes are resolved against the route's responses declaration (entries with a 'code' key). For non-JSON responses, use the 'driver' key in the route definition instead.
+Build a PSR-7 response from a declarative handler result.
+
+Success keys: 'data' (payload), 'http' (status, default 200), 'message' (default from HTTP phrase). Error keys:   'error' (symbolic code), 'message' (override), 'field', 'detail'.
+
+Error codes are resolved against the route's responses declaration (entries with a 'code' key). For non-JSON responses, use the 'driver' key in the route definition instead.
 
 | Param | Type | Description |
 |---|---|---|
@@ -502,7 +526,9 @@ Apply an array of header name => value pairs to a PSR-7 response.
 private static function buildErrorMap(array $responses): array
 ```
 
-Build a JsonHandler error map from a route's responses declaration. Each response entry with a 'code' key becomes an error map entry: 'CODE' => ['http' => <status>, 'msg' => <description>]
+Build a JsonHandler error map from a route's responses declaration.
+
+Each response entry with a 'code' key becomes an error map entry: 'CODE' => ['http' => <status>, 'msg' => <description>]
 
 | Param | Type | Description |
 |---|---|---|
@@ -523,7 +549,9 @@ Build a JsonHandler error map from a route's responses declaration. Each respons
 private static function validateBody(array $schema, mixed $parsed): ?array
 ```
 
-Validate a parsed request body against a JSON Schema subset. Checks the root type and per-property types declared in 'properties'. Returns an error descriptor array on failure, null on success.
+Validate a parsed request body against a JSON Schema subset.
+
+Checks the root type and per-property types declared in 'properties'. Returns an error descriptor array on failure, null on success.
 
 | Param | Type | Description |
 |---|---|---|
@@ -545,7 +573,9 @@ Validate a parsed request body against a JSON Schema subset. Checks the root typ
 private static function checkJsonType(mixed $value, string $type): bool
 ```
 
-Check whether a PHP value matches a JSON Schema primitive type. Empty arrays are accepted for both 'array' and 'object' because PHP cannot distinguish {} from [] after json_decode with assoc=true.
+Check whether a PHP value matches a JSON Schema primitive type.
+
+Empty arrays are accepted for both 'array' and 'object' because PHP cannot distinguish {} from [] after json_decode with assoc=true.
 
 | Param | Type | Description |
 |---|---|---|
@@ -567,7 +597,9 @@ Check whether a PHP value matches a JSON Schema primitive type. Empty arrays are
 private static function registerOpenApiRoute(App $app, ContainerInterface $container, string $path, string $visibility): void
 ```
 
-Mount the GET endpoint that serves the OpenAPI specification as JSON. Visibility determines which middleware guards the endpoint: 'public'  — no authentication required 'user'    — requires a valid session (AuthMiddleware) 'admin'   — requires admin role (AuthMiddleware + RoleMiddleware)
+Mount the GET endpoint that serves the OpenAPI specification as JSON.
+
+Visibility determines which middleware guards the endpoint: 'public'  — no authentication required 'user'    — requires a valid session (AuthMiddleware) 'admin'   — requires admin role (AuthMiddleware + RoleMiddleware)
 
 | Param | Type | Description |
 |---|---|---|
@@ -589,7 +621,9 @@ Mount the GET endpoint that serves the OpenAPI specification as JSON. Visibility
 private static function normalizeTokensForView(array $raw): array
 ```
 
-Transform a raw token map from DbTokenRepository::all() / allByUser() into a flat list suitable for Twig templates. Input shape: array<token_string, ['sub' => email, 'subject' => ?string, 'exp' => ?int, 'scopes' => string[], ...]> Output shape: array<int, ['token' => string, 'email' => string, 'subject' => ?string, 'scopes' => string[], 'exp' => ?int, 'exp_h' => string]>
+Transform a raw token map from DbTokenRepository::all() / allByUser() into a flat list suitable for Twig templates.
+
+Input shape: array<token_string, ['sub' => email, 'subject' => ?string, 'exp' => ?int, 'scopes' => string[], ...]> Output shape: array<int, ['token' => string, 'email' => string, 'subject' => ?string, 'scopes' => string[], 'exp' => ?int, 'exp_h' => string]>
 
 | Param | Type | Description |
 |---|---|---|
@@ -610,7 +644,9 @@ Transform a raw token map from DbTokenRepository::all() / allByUser() into a fla
 private static function minimizeScopes(array $names): array
 ```
 
-Remove redundant scopes when a category wildcard is already present. If the input contains 'notes:*', then 'notes:read' and 'notes:write' are redundant and should be stripped. Wildcards of the form 'category:*' cover all actions in that category.
+Remove redundant scopes when a category wildcard is already present.
+
+If the input contains 'notes:*', then 'notes:read' and 'notes:write' are redundant and should be stripped. Wildcards of the form 'category:*' cover all actions in that category.
 
 | Param | Type | Description |
 |---|---|---|
@@ -649,7 +685,13 @@ Generate a cryptographically secure URL-safe base64 token.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Audit\ApiTokenAuditLog` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Audit/ApiTokenAuditLog.php#L26)
 
-Writes structured audit entries for API token requests. Each method logs a single event with a consistent context shape. Mirrors the pattern of DashboardKit's core AuditLog — one method per event, PSR-3 logger injected via constructor, named events in dot notation. Event names: api.token.allowed — token valid and scopes satisfied (INFO) api.token.denied  — 401 (missing/invalid token) or 403 (insufficient scope) (WARNING) Token values are never logged in full. Only the first 8 characters are stored as a correlation prefix so individual requests can be traced without exposing the credential.
+Writes structured audit entries for API token requests.
+
+Each method logs a single event with a consistent context shape. Mirrors the pattern of DashboardKit's core AuditLog — one method per event, PSR-3 logger injected via constructor, named events in dot notation.
+
+Event names: api.token.allowed — token valid and scopes satisfied (INFO) api.token.denied  — 401 (missing/invalid token) or 403 (insufficient scope) (WARNING)
+
+Token values are never logged in full. Only the first 8 characters are stored as a correlation prefix so individual requests can be traced without exposing the credential.
 
 **Depends on:** `LoggerInterface`
 
@@ -736,7 +778,15 @@ Log a denied API request — missing/invalid token or insufficient scope.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Audit\ApiTokenAuditMiddleware` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Audit/ApiTokenAuditMiddleware.php#L36)
 
-PSR-15 middleware that writes an audit entry for every versioned API request. Must be added OUTSIDE TokenAuthMiddleware and TokenScopeMiddleware so that it wraps the entire auth+scope chain and can inspect the final response: ->add(TokenScopeMiddleware)   // innermost — per-route ->add(TokenAuthMiddleware) ->add(ApiTokenAuditMiddleware) // outermost — sees the final response Outcome detection (post-response): X-Auth-Error: missing_token       → denied, reason 'missing_token' X-Auth-Error: invalid_or_expired  → denied, reason 'invalid_token' HTTP 403                          → denied, reason 'insufficient_scope' HTTP 2xx/3xx/4xx (no auth error)  → allowed Token logging: Only the first 8 characters of the Bearer token are recorded (e.g. "a1b2c3d4…") to allow per-request correlation without storing the full credential.
+PSR-15 middleware that writes an audit entry for every versioned API request.
+
+Must be added OUTSIDE TokenAuthMiddleware and TokenScopeMiddleware so that it wraps the entire auth+scope chain and can inspect the final response:
+
+->add(TokenScopeMiddleware)   // innermost — per-route ->add(TokenAuthMiddleware) ->add(ApiTokenAuditMiddleware) // outermost — sees the final response
+
+Outcome detection (post-response): X-Auth-Error: missing_token       → denied, reason 'missing_token' X-Auth-Error: invalid_or_expired  → denied, reason 'invalid_token' HTTP 403                          → denied, reason 'insufficient_scope' HTTP 2xx/3xx/4xx (no auth error)  → allowed
+
+Token logging: Only the first 8 characters of the Bearer token are recorded (e.g. "a1b2c3d4…") to allow per-request correlation without storing the full credential.
 
 implements `MiddlewareInterface`
 
@@ -826,7 +876,9 @@ Extract the first 8 characters of the Bearer token as a correlation prefix.
 private function requiredScopesFromRoute(ServerRequestInterface $request): array
 ```
 
-Read required scopes directly from the Slim route argument. Reading from the route argument (set at registration time) rather than from a request attribute ensures the value is available even when TokenScopeMiddleware returns early with 403 before it can set the request attribute.
+Read required scopes directly from the Slim route argument.
+
+Reading from the route argument (set at registration time) rather than from a request attribute ensures the value is available even when TokenScopeMiddleware returns early with 403 before it can set the request attribute.
 
 | Param | Type | Description |
 |---|---|---|
@@ -840,7 +892,9 @@ Read required scopes directly from the Slim route argument. Reading from the rou
 
 *final class* — `rafalmasiarek\DashboardKitApi\Auth\DbTokenRepository` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Auth/DbTokenRepository.php#L19)
 
-Persists API tokens in the database. Tables (see ApiSchemaProvider): user_tokens (token PK, user_id FK, subject NULL, expires_at NULL) scopes      (id PK AUTO_INCREMENT, name UNIQUE) token_scopes (token, scope_id) PK(token, scope_id)
+Persists API tokens in the database.
+
+Tables (see ApiSchemaProvider): user_tokens (token PK, user_id FK, subject NULL, expires_at NULL) scopes      (id PK AUTO_INCREMENT, name UNIQUE) token_scopes (token, scope_id) PK(token, scope_id)
 
 implements [`TokenRepositoryInterface`](#tokenrepositoryinterface)
 
@@ -955,7 +1009,9 @@ Return claims for a token, or null if not found.
 public function put(string $token, array $claims): void
 ```
 
-Insert or update token claims. Claims must include 'user_id' (int). Optional claims: 'exp' (int unix timestamp), 'subject' (string label).
+Insert or update token claims. Claims must include 'user_id' (int).
+
+Optional claims: 'exp' (int unix timestamp), 'subject' (string label).
 
 | Param | Type | Description |
 |---|---|---|
@@ -1097,7 +1153,13 @@ Convert a DATETIME string to unix timestamp or null.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Auth\DbTokenValidator` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Auth/DbTokenValidator.php#L28)
 
-Validates bearer tokens against the database. Expected schema (see ApiSchemaProvider): user_tokens (token PK, user_id, subject NULL, expires_at NULL) token_scopes (token, scope_id) PK(token, scope_id) scopes (id PK, name UNIQUE) Returned claims shape: sub    (int)      User ID from user_tokens.user_id. email  (string)   User email from users.email. exp    (int|null) Expiry unix timestamp, null = never. scopes (string[]) Scope names assigned to the token. Note: AuthKit's users table does not carry is_active/is_suspend/is_admin. Those checks are the application's responsibility, not the token validator's.
+Validates bearer tokens against the database.
+
+Expected schema (see ApiSchemaProvider): user_tokens (token PK, user_id, subject NULL, expires_at NULL) token_scopes (token, scope_id) PK(token, scope_id) scopes (id PK, name UNIQUE)
+
+Returned claims shape: sub    (int)      User ID from user_tokens.user_id. email  (string)   User email from users.email. exp    (int|null) Expiry unix timestamp, null = never. scopes (string[]) Scope names assigned to the token.
+
+Note: AuthKit's users table does not carry is_active/is_suspend/is_admin. Those checks are the application's responsibility, not the token validator's.
 
 implements [`TokenValidatorInterface`](#tokenvalidatorinterface)
 
@@ -1202,7 +1264,11 @@ Fetch scope names assigned to a token.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Auth\TokenAuthMiddleware` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Auth/TokenAuthMiddleware.php#L25)
 
-PSR-15 middleware that extracts and validates a Bearer token. On success, attaches token claims to the request attribute (default: 'auth'). On failure, returns 401 JSON with WWW-Authenticate header. Must run before TokenScopeMiddleware (add in reverse order in Slim): $route->add(new TokenScopeMiddleware(...))->add(new TokenAuthMiddleware(...));
+PSR-15 middleware that extracts and validates a Bearer token.
+
+On success, attaches token claims to the request attribute (default: 'auth'). On failure, returns 401 JSON with WWW-Authenticate header.
+
+Must run before TokenScopeMiddleware (add in reverse order in Slim): $route->add(new TokenScopeMiddleware(...))->add(new TokenAuthMiddleware(...));
 
 implements `MiddlewareInterface`
 
@@ -1346,7 +1412,9 @@ Return claims for a token, or null if not found.
 public function put(string $token, array $claims): void
 ```
 
-Insert or update token claims. Claims must include 'user_id' (int). Optional claims: 'exp' (int unix timestamp), 'subject' (string label).
+Insert or update token claims. Claims must include 'user_id' (int).
+
+Optional claims: 'exp' (int unix timestamp), 'subject' (string label).
 
 | Param | Type | Description |
 |---|---|---|
@@ -1380,7 +1448,13 @@ Delete a token.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Auth\TokenScopeMiddleware` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Auth/TokenScopeMiddleware.php#L30)
 
-PSR-15 middleware that enforces per-route scope requirements. Reads required scopes from the Slim route argument 'required_scopes' (JSON-encoded string array). Reads granted scopes from the request attribute set by TokenAuthMiddleware (default: 'auth' → claims['scopes']). Super scopes '*' and 'admin:*' bypass all checks. A 'namespace:*' scope satisfies any 'namespace:action' requirement. Add in reverse order in Slim (last added runs first): $route->add(new TokenScopeMiddleware(...))->add(new TokenAuthMiddleware(...));
+PSR-15 middleware that enforces per-route scope requirements.
+
+Reads required scopes from the Slim route argument 'required_scopes' (JSON-encoded string array). Reads granted scopes from the request attribute set by TokenAuthMiddleware (default: 'auth' → claims['scopes']).
+
+Super scopes '*' and 'admin:*' bypass all checks. A 'namespace:*' scope satisfies any 'namespace:action' requirement.
+
+Add in reverse order in Slim (last added runs first): $route->add(new TokenScopeMiddleware(...))->add(new TokenAuthMiddleware(...));
 
 implements `MiddlewareInterface`
 
@@ -1476,7 +1550,9 @@ Extract required scopes from the current Slim route argument.
 private function normalizeGrantedScopes(array $claims): array
 ```
 
-Normalize granted scopes from claims array. Accepts claims['scopes'] as string[] or space/comma-delimited string.
+Normalize granted scopes from claims array.
+
+Accepts claims['scopes'] as string[] or space/comma-delimited string.
 
 | Param | Type | Description |
 |---|---|---|
@@ -1562,7 +1638,9 @@ True when a single required scope is satisfied by any granted scope.
 private function scopeMatches(string $own, string $required): bool
 ```
 
-Match a granted scope against a required scope. Rules: exact match, '*', 'namespace:*' matches 'namespace:action'.
+Match a granted scope against a required scope.
+
+Rules: exact match, '*', 'namespace:*' matches 'namespace:action'.
 
 | Param | Type | Description |
 |---|---|---|
@@ -1577,7 +1655,9 @@ Match a granted scope against a required scope. Rules: exact match, '*', 'namesp
 
 *interface* — `rafalmasiarek\DashboardKitApi\Auth\TokenValidatorInterface` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Auth/TokenValidatorInterface.php#L18)
 
-Validates an opaque bearer token and returns its claims on success. Returned claims shape: sub    (int)      User ID. email  (string)   User email. exp    (int|null) Expiry unix timestamp, null = never. scopes (string[]) Granted scope names, e.g. ['cron:run', 'cron:status'].
+Validates an opaque bearer token and returns its claims on success.
+
+Returned claims shape: sub    (int)      User ID. email  (string)   User email. exp    (int|null) Expiry unix timestamp, null = never. scopes (string[]) Granted scope names, e.g. ['cron:run', 'cron:status'].
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -1608,7 +1688,13 @@ Validate a raw bearer token.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Http\JsonHandler` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Http/JsonHandler.php#L27)
 
-Single source of truth for all JSON responses in the API plugin. Core envelope (always present): { "status": "success"|"error", "code": <int>, "message": <string>, "data": <object> } Additional top-level keys (e.g. "errors", "meta") are registered once at bootstrap via registerExtraFields() and are then included automatically in every response. Typical bootstrap (in ApiAddon::register()): JsonHandler::registerExtraFields([ 'errors' => ['schema' => [...], 'validator' => 'errors', 'default' => []], 'meta'   => ['schema' => [...], 'validator' => 'data',   'default' => new \stdClass()], ]);
+Single source of truth for all JSON responses in the API plugin.
+
+Core envelope (always present): { "status": "success"|"error", "code": <int>, "message": <string>, "data": <object> }
+
+Additional top-level keys (e.g. "errors", "meta") are registered once at bootstrap via registerExtraFields() and are then included automatically in every response.
+
+Typical bootstrap (in ApiAddon::register()): JsonHandler::registerExtraFields([ 'errors' => ['schema' => [...], 'validator' => 'errors', 'default' => []], 'meta'   => ['schema' => [...], 'validator' => 'data',   'default' => new \stdClass()], ]);
 
 | Property | Type | Visibility | Description |
 |---|---|---|---|
@@ -1738,7 +1824,9 @@ Resolve the HTTP phrase for a given status code.
 public static function registerExtraFields(array $defs): void
 ```
 
-Register extra top-level fields included in every response. Each definition must contain: schema    — OpenAPI schema fragment validator — 'string' | 'int' | 'data' | 'errors' | callable($value, bool $strict): mixed default   — value used when the field is absent in lenient mode
+Register extra top-level fields included in every response.
+
+Each definition must contain: schema    — OpenAPI schema fragment validator — 'string' | 'int' | 'data' | 'errors' | callable($value, bool $strict): mixed default   — value used when the field is absent in lenient mode
 
 | Param | Type | Description |
 |---|---|---|
@@ -1869,7 +1957,9 @@ Build a 2xx success response.
 public static function err(ResponseInterface $response, string $code, array $map, ?int $httpOverride, ?string $messageOverride, ?string $field, ?string $detail, mixed $data, array $additionalData): ResponseInterface
 ```
 
-Build an error response using a symbolic error code looked up in an error map. Error map format: [ 'CODE' => ['http' => 404, 'msg' => 'Not found.'], ... ] Pipe-separated codes and /regex/ patterns are also supported as map keys.
+Build an error response using a symbolic error code looked up in an error map.
+
+Error map format: [ 'CODE' => ['http' => 404, 'msg' => 'Not found.'], ... ] Pipe-separated codes and /regex/ patterns are also supported as map keys.
 
 | Param | Type | Description |
 |---|---|---|
@@ -1921,7 +2011,9 @@ Build a 401 Unauthorized response with a WWW-Authenticate: Bearer header.
 public static function forbidden(ResponseInterface $response, string $message, array $requiredScopes, array $additionalData): ResponseInterface
 ```
 
-Build a 403 Forbidden response with a WWW-Authenticate: Bearer header. When required scopes are provided they are included in the WWW-Authenticate header and in meta.required_scopes (if 'meta' is registered as an extra field).
+Build a 403 Forbidden response with a WWW-Authenticate: Bearer header.
+
+When required scopes are provided they are included in the WWW-Authenticate header and in meta.required_scopes (if 'meta' is registered as an extra field).
 
 | Param | Type | Description |
 |---|---|---|
@@ -1945,7 +2037,9 @@ Build a 403 Forbidden response with a WWW-Authenticate: Bearer header. When requ
 public static function fromResult(ResponseInterface $response, array $result, array $errorMap, ?int $httpOverride, array $additionalData): ResponseInterface
 ```
 
-Build a response from a service result array. Expected result shape: [ 'ok' => bool, 'data' => mixed, 'message' => string, 'code' => string, 'field' => string, 'detail' => string ]
+Build a response from a service result array.
+
+Expected result shape: [ 'ok' => bool, 'data' => mixed, 'message' => string, 'code' => string, 'field' => string, 'detail' => string ]
 
 | Param | Type | Description |
 |---|---|---|
@@ -2141,7 +2235,9 @@ private static function fieldDefs(): array
 private static function validateAndNormalize(array $payload, bool $strict): array
 ```
 
-Validate and coerce every field in the payload according to its definition. Fields declared with omit_if_null that were not placed in $payload by respond() are skipped entirely so they remain absent from the output.
+Validate and coerce every field in the payload according to its definition.
+
+Fields declared with omit_if_null that were not placed in $payload by respond() are skipped entirely so they remain absent from the output.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2246,7 +2342,13 @@ Build additionalData populated with per-extra-field example values.
 
 *final class* — `rafalmasiarek\DashboardKitApi\OpenApi\OpenApiRegistry` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/OpenApi/OpenApiRegistry.php#L43)
 
-Collects API route metadata and produces a full OpenAPI 3.1 specification. Registered in the DI container as OpenApiRegistry::class when the API plugin is installed. Other plugins should check container->has(OpenApiRegistry::class) before interacting with this registry to remain independent of the API plugin. Usage from another plugin: <code> if ($container->has(OpenApiRegistry::class)) { $container->get(OpenApiRegistry::class) ->registerTag('scheduler', 'Scheduler endpoints'); } </code> Routes are registered automatically by ApiAddon::registerApiRoutes() from module 'api' key definitions. The 'openapi' sub-key on each route definition provides per-route metadata: <code> 'openapi' => [ 'summary'     => 'List notes', 'description' => 'Returns paginated notes for the authenticated user.', 'tags'        => ['notes'], 'parameters'  => [], 'requestBody' => null, 'responses'   => [ 200 => ['description' => 'Notes list', 'schema' => ['type' => 'array', ...]], ], 'deprecated'  => false, ] </code>
+Collects API route metadata and produces a full OpenAPI 3.1 specification.
+
+Registered in the DI container as OpenApiRegistry::class when the API plugin is installed. Other plugins should check container->has(OpenApiRegistry::class) before interacting with this registry to remain independent of the API plugin.
+
+Usage from another plugin: <code> if ($container->has(OpenApiRegistry::class)) { $container->get(OpenApiRegistry::class) ->registerTag('scheduler', 'Scheduler endpoints'); } </code>
+
+Routes are registered automatically by ApiAddon::registerApiRoutes() from module 'api' key definitions. The 'openapi' sub-key on each route definition provides per-route metadata: <code> 'openapi' => [ 'summary'     => 'List notes', 'description' => 'Returns paginated notes for the authenticated user.', 'tags'        => ['notes'], 'parameters'  => [], 'requestBody' => null, 'responses'   => [ 200 => ['description' => 'Notes list', 'schema' => ['type' => 'array', ...]], ], 'deprecated'  => false, ] </code>
 
 | Property | Type | Visibility | Description |
 |---|---|---|---|
@@ -2323,7 +2425,9 @@ Set the servers list.
 public function setApiPrefix(string $prefix): void
 ```
 
-Set the API route prefix used when building path objects in the spec. Must match the prefix used in ApiAddon::registerApiRoutes() so that paths in the spec correspond to actual registered Slim routes.
+Set the API route prefix used when building path objects in the spec.
+
+Must match the prefix used in ApiAddon::registerApiRoutes() so that paths in the spec correspond to actual registered Slim routes.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2342,7 +2446,9 @@ Set the API route prefix used when building path objects in the spec. Must match
 public function registerRoute(string $method, string $version, string $slug, string $path, array $scopes, array $openapi, bool $public): void
 ```
 
-Register a route for inclusion in the OpenAPI spec. Called by ApiAddon::registerApiRoutes() for every discovered module route.
+Register a route for inclusion in the OpenAPI spec.
+
+Called by ApiAddon::registerApiRoutes() for every discovered module route.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2367,7 +2473,9 @@ Register a route for inclusion in the OpenAPI spec. Called by ApiAddon::register
 public function registerTag(string $name, ?string $description): void
 ```
 
-Register a named tag for grouping operations. Safe to call multiple times with the same name — the last description wins.
+Register a named tag for grouping operations.
+
+Safe to call multiple times with the same name — the last description wins.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2408,7 +2516,9 @@ Register an extra OpenAPI component (schema, example, parameter, etc.).
 public function build(): array
 ```
 
-Build and return the complete OpenAPI 3.1 specification as a PHP array. The result is ready for json_encode(). Tags are auto-collected from all registered routes if not explicitly registered. Standard 401/403 responses are injected automatically for every route that requires scopes.
+Build and return the complete OpenAPI 3.1 specification as a PHP array.
+
+The result is ready for json_encode(). Tags are auto-collected from all registered routes if not explicitly registered. Standard 401/403 responses are injected automatically for every route that requires scopes.
 
 **Returns:** `array<string, mixed>`
 
@@ -2425,7 +2535,9 @@ Build and return the complete OpenAPI 3.1 specification as a PHP array. The resu
 private function collectTags(): array
 ```
 
-Collect all tags: explicitly registered ones merged with tags derived from routes. Route tags that have no matching explicit registration get an empty description.
+Collect all tags: explicitly registered ones merged with tags derived from routes.
+
+Route tags that have no matching explicit registration get an empty description.
 
 **Returns:** `array<string, array{name: string, description: string\|null}>`
 
@@ -2442,7 +2554,11 @@ Collect all tags: explicitly registered ones merged with tags derived from route
 private function buildPaths(): array
 ```
 
-Build the OpenAPI paths object. Routes sharing the same full path are grouped under a single path entry, each HTTP method becoming a separate operation object. The path includes the optional API prefix, version, slug, and route path, e.g. /api/v1/notes/{id} when prefix is 'api'.
+Build the OpenAPI paths object.
+
+Routes sharing the same full path are grouped under a single path entry, each HTTP method becoming a separate operation object.
+
+The path includes the optional API prefix, version, slug, and route path, e.g. /api/v1/notes/{id} when prefix is 'api'.
 
 **Returns:** `array<string, array<string, mixed>>`
 
@@ -2459,7 +2575,11 @@ Build the OpenAPI paths object. Routes sharing the same full path are grouped un
 private function buildOperation(array $scopes, array $openapi, bool $public): array
 ```
 
-Build a single OpenAPI operation object. Auto-adds BearerAuth security for all routes. Injects 401/403 component references for routes that declare required scopes. The private '_paginated' key in $openapi is consumed here and forwarded to buildResponseObject() so that success response examples include the pagination object. It is never written into the spec output.
+Build a single OpenAPI operation object.
+
+Auto-adds BearerAuth security for all routes. Injects 401/403 component references for routes that declare required scopes.
+
+The private '_paginated' key in $openapi is consumed here and forwarded to buildResponseObject() so that success response examples include the pagination object. It is never written into the spec output.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2482,7 +2602,13 @@ Build a single OpenAPI operation object. Auto-adds BearerAuth security for all r
 private function buildResponseObject(int $code, array $resp, bool $paginated): array
 ```
 
-Build a single response object for a declared status code. All responses include a content block with the appropriate standard schema: - 2xx without 'schema' key → $ref StandardSuccessResponse, data: {} - 2xx with 'schema' key    → allOf[StandardSuccessResponse, {properties: {data: <schema>}}] - 4xx/5xx                  → $ref StandardErrorResponse Optional keys in the response entry: 'schema'     — (2xx only) describes the 'data' field payload 'code'       — symbolic error code shown in errors[0].code of the auto-generated example 'example'    — manual override for the entire example object (any status) 'no_content' — when true, omits the content block entirely (e.g. for 3xx redirects) 'headers'    — map of response header definitions passed through to the OpenAPI object When $paginated is true, success examples include a representative pagination object.
+Build a single response object for a declared status code.
+
+All responses include a content block with the appropriate standard schema: - 2xx without 'schema' key → $ref StandardSuccessResponse, data: {} - 2xx with 'schema' key    → allOf[StandardSuccessResponse, {properties: {data: <schema>}}] - 4xx/5xx                  → $ref StandardErrorResponse
+
+Optional keys in the response entry: 'schema'     — (2xx only) describes the 'data' field payload 'code'       — symbolic error code shown in errors[0].code of the auto-generated example 'example'    — manual override for the entire example object (any status) 'no_content' — when true, omits the content block entirely (e.g. for 3xx redirects) 'headers'    — map of response header definitions passed through to the OpenAPI object
+
+When $paginated is true, success examples include a representative pagination object.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2505,7 +2631,9 @@ Build a single response object for a declared status code. All responses include
 private function buildSchemas(): array
 ```
 
-Build the components/schemas section. Merges schemas from JsonHandler (StandardSuccessResponse, StandardErrorResponse) with any additional schemas registered via registerComponent().
+Build the components/schemas section.
+
+Merges schemas from JsonHandler (StandardSuccessResponse, StandardErrorResponse) with any additional schemas registered via registerComponent().
 
 **Returns:** `array<string, mixed>`
 
@@ -2553,7 +2681,9 @@ Return a standard HTTP reason phrase for a status code.
 
 *class* — `rafalmasiarek\DashboardKitApi\ResponseDriver\RedirectResponseDriver` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ResponseDriver/RedirectResponseDriver.php#L16)
 
-Response driver that issues an HTTP redirect. Handler must return ['redirect' => $url] in its result array. Optional 'http' key overrides the status code (default: 302).
+Response driver that issues an HTTP redirect.
+
+Handler must return ['redirect' => $url] in its result array. Optional 'http' key overrides the status code (default: 302).
 
 implements [`ResponseDriverInterface`](#responsedriverinterface)
 
@@ -2587,7 +2717,9 @@ Build a redirect response from the handler result.
 
 *interface* — `rafalmasiarek\DashboardKitApi\ResponseDriverInterface` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ResponseDriverInterface.php#L15)
 
-Contract for custom API response drivers. A response driver overrides the default JSON response building for a specific route. Register an instance in the route definition under the 'driver' key.
+Contract for custom API response drivers.
+
+A response driver overrides the default JSON response building for a specific route. Register an instance in the route definition under the 'driver' key.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -2619,7 +2751,11 @@ Build a PSR-7 response from the handler result array.
 
 *final class* — `rafalmasiarek\DashboardKitApi\Schema\ApiSchemaProvider` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/Schema/ApiSchemaProvider.php#L21)
 
-Creates the database tables required by the API token system. Tables created: user_tokens  — opaque bearer tokens tied to a user_id. scopes       — scope name dictionary (id, name UNIQUE). token_scopes — many-to-many junction between tokens and scopes. Called directly by ApiAddon::register() on every boot (all statements use IF NOT EXISTS).
+Creates the database tables required by the API token system.
+
+Tables created: user_tokens  — opaque bearer tokens tied to a user_id. scopes       — scope name dictionary (id, name UNIQUE). token_scopes — many-to-many junction between tokens and scopes.
+
+Called directly by ApiAddon::register() on every boot (all statements use IF NOT EXISTS).
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
