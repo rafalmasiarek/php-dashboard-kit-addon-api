@@ -741,7 +741,7 @@ Derive category and action from a raw DB row.
 
 ## `ApiAddon`
 
-*final class* — `rafalmasiarek\DashboardKitApi\ApiAddon` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L42)
+*final class* — `rafalmasiarek\DashboardKitApi\ApiAddon` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L40)
 
 Wires the API token system into a Dashboard application.
 
@@ -767,7 +767,7 @@ Wires the API token system into a Dashboard application.
 
 #### `ApiAddon register()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L67)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L65)
 
 ```php
 public static function register(App $app, ContainerInterface $container, array $config): void
@@ -790,7 +790,7 @@ Initializes the schema, wires all DI bindings, discovers admin/user modules, and
 
 #### `ApiAddon registerAdminRoutes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L251)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L239)
 
 ```php
 private static function registerAdminRoutes(App $app, ContainerInterface $container, string $urlBasePath, string $adminPanelUrlPrefix): void
@@ -814,7 +814,7 @@ All routes are protected by AuthMiddleware, CsrfMiddleware, and RoleMiddleware([
 
 #### `ApiAddon registerUserRoutes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L428)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L416)
 
 ```php
 private static function registerUserRoutes(App $app, ContainerInterface $container, string $urlBasePath): void
@@ -837,7 +837,7 @@ All routes are protected by AuthMiddleware and CsrfMiddleware. Revoke verifies t
 
 #### `ApiAddon registerApiRoutes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L541)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L529)
 
 ```php
 private static function registerApiRoutes(App $app, ContainerInterface $container, string $apiPrefix, OpenApiRegistry $openApiReg): void
@@ -861,7 +861,7 @@ Route definition keys: scopes    — required Bearer token scopes openapi   — 
 
 #### `ApiAddon castParams()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L814)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L802)
 
 ```php
 private static function castParams(array $args, array $query, array $paramDefs): array
@@ -886,7 +886,7 @@ Path params from Slim args are always included in the output; query params are i
 
 #### `ApiAddon buildApiResponse()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L854)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L842)
 
 ```php
 private static function buildApiResponse(ResponseInterface $res, array $result, array $responses, ?array $pagination): ResponseInterface
@@ -914,7 +914,7 @@ Error codes are resolved against the route's responses declaration (entries with
 
 #### `ApiAddon applyHeaders()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L906)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L894)
 
 ```php
 private static function applyHeaders(ResponseInterface $response, array $headers): ResponseInterface
@@ -936,7 +936,7 @@ Apply an array of header name => value pairs to a PSR-7 response.
 
 #### `ApiAddon buildErrorMap()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L923)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L911)
 
 ```php
 private static function buildErrorMap(array $responses): array
@@ -959,7 +959,7 @@ Each response entry with a 'code' key becomes an error map entry: 'CODE' => ['ht
 
 #### `ApiAddon validateBody()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L947)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L935)
 
 ```php
 private static function validateBody(array $schema, mixed $parsed): ?array
@@ -983,7 +983,7 @@ Checks the root type and per-property types declared in 'properties'. Returns an
 
 #### `ApiAddon checkJsonType()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L984)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L972)
 
 ```php
 private static function checkJsonType(mixed $value, string $type): bool
@@ -1007,7 +1007,7 @@ Empty arrays are accepted for both 'array' and 'object' because PHP cannot disti
 
 #### `ApiAddon registerOpenApiRoute()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1011)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L999)
 
 ```php
 private static function registerOpenApiRoute(App $app, ContainerInterface $container, string $path, string $visibility): void
@@ -1031,7 +1031,7 @@ Visibility determines which middleware guards the endpoint: 'public'  — no aut
 
 #### `ApiAddon normalizeTokensForView()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1042)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1030)
 
 ```php
 private static function normalizeTokensForView(array $raw): array
@@ -1054,7 +1054,7 @@ Input shape: array<token_string, ['sub' => email, 'subject' => ?string, 'exp' =>
 
 #### `ApiAddon minimizeScopes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1075)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1063)
 
 ```php
 private static function minimizeScopes(array $names): array
@@ -1077,7 +1077,7 @@ If the input contains 'notes:*', then 'notes:read' and 'notes:write' are redunda
 
 #### `ApiAddon generateToken()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1113)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1101)
 
 ```php
 private static function generateToken(int $bytes): string
