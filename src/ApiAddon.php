@@ -7,8 +7,6 @@ namespace rafalmasiarek\DashboardKitApi;
 use AuthKit\Auth;
 use PDO;
 use Psr\Container\ContainerInterface;
-use rafalmasiarek\DashboardKit\Cache\QueryCacheStore;
-use rafalmasiarek\DashboardKit\Cache\TableVersionTracker;
 use rafalmasiarek\DashboardKit\Extension\SettingsSectionRegistry;
 use rafalmasiarek\DashboardKit\Extension\UserActionRegistry;
 use rafalmasiarek\DashboardKit\Flash;
@@ -78,16 +76,6 @@ final class ApiAddon
         $container->get(Auth::class);
 
         $pdo = $container->get(PDO::class);
-
-        if (!$container->has(TableVersionTracker::class)) {
-            $rawPdo = $container->has('pdo.raw') ? $container->get('pdo.raw') : $pdo;
-            $container->set(TableVersionTracker::class, static fn() => new TableVersionTracker($rawPdo));
-        }
-
-        if (!$container->has(QueryCacheStore::class)) {
-            $rawPdo = $container->has('pdo.raw') ? $container->get('pdo.raw') : $pdo;
-            $container->set(QueryCacheStore::class, static fn() => new QueryCacheStore($rawPdo));
-        }
 
         $schema = new ApiSchemaProvider();
         $schema->createSchema($pdo);
