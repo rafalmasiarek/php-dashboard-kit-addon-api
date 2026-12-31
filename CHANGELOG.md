@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.0.0](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/compare/v1.2.2...v2.0.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** requires rafalmasiarek/dashboard-kit ^7.0 and PHP ^8.3.
+
+### Bug Fixes
+
+* rename includes to footer_includes in README.yml ([#15](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/issues/15)) ([3290c67](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/3290c67039a49a4130f7d9285bfb00581acdd9fa))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump actions/checkout from 4 to 7 ([b11910a](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/b11910a02a98f1a4bfbb388dab5d539684405899))
+* **deps:** bump actions/checkout from 4 to 7 ([a3f5e7c](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/a3f5e7c028a1355e15ab38d8c5606e75412ccde6))
+* **deps:** bump stefanzweifel/git-auto-commit-action from 5 to 7 ([d3ffc34](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/d3ffc34d2510c3b0c40bf6e1eda6c93d60ad5bc8))
+* **deps:** bump stefanzweifel/git-auto-commit-action from 5 to 7 ([050e3e3](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/050e3e3a56e19ed71ce44006a7d1c555a7b573f1))
+
+
+### Build System
+
+* **deps:** require dashboard-kit 7 and PHP 8.3 ([02b5ef0](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/02b5ef0b0c642b9b8963f6b774c906f7a9be3209))
+
 ## [1.2.2](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/compare/v1.2.1...v1.2.2) (2026-11-01)
 
 
