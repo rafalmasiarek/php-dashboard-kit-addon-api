@@ -40,6 +40,15 @@ use Twig\Loader\FilesystemLoader;
 final class ApiAddon
 {
     /**
+     * Param declaration keys copied verbatim into the OpenAPI parameter schema.
+     *
+     * @since 2.0.0
+     *
+     * @var list<string>
+     */
+    private const PARAM_SCHEMA_KEYWORDS = ['enum', 'default', 'minimum', 'maximum'];
+
+    /**
      * Error map for framework-level body validation failures.
      *
      * Used before the handler is invoked — not part of the route's responses declaration.
@@ -516,6 +525,7 @@ final class ApiAddon
      *   scopes    — required Bearer token scopes
      *   openapi   — documentation metadata (summary, description, tags, deprecated)
      *   params    — path/query param declarations; drives type casting and OpenAPI parameters
+ *               (enum, default, minimum, maximum are copied into the parameter schema)
      *   body      — JSON schema of the request body; drives OpenAPI requestBody
      *   responses — success schema and error codes; drives OpenAPI responses and runtime error map
      *   handler   — fn(array $params, mixed $body, ContainerInterface $c): array
@@ -730,6 +740,11 @@ final class ApiAddon
                         'required' => $pDef['required'] ?? (($pDef['in'] ?? 'path') !== 'query'),
                         'schema'   => ['type' => $pDef['type'] ?? 'string'],
                     ];
+                    foreach (self::PARAM_SCHEMA_KEYWORDS as $keyword) {
+                        if (\array_key_exists($keyword, $pDef)) {
+                            $param['schema'][$keyword] = $pDef[$keyword];
+                        }
+                    }
                     if (isset($pDef['description'])) {
                         $param['description'] = (string) $pDef['description'];
                     }
