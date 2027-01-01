@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/compare/v2.0.0...v2.1.0) (2027-01-01)
+
+
+### Features
+
+* document param enum, default and ranges in OpenAPI ([bd18e91](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/bd18e918a0127a7dfd5e2ff6c249ba8343daafb9))
+* **openapi:** copy enum, default, minimum and maximum into parameter schemas ([0ffebc2](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/commit/0ffebc27b767715e501a7ec787a983410a763cd3))
+
 ## [2.0.0](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/compare/v1.2.2...v2.0.0) (2026-12-31)
 
 
