@@ -231,17 +231,6 @@ Declares path and query parameters. The `type` field drives both OpenAPI and run
 
 Supported types: `integer`, `number`, `boolean`, `string`.
 
-The optional keys `enum`, `default`, `minimum` and `maximum` are copied into the parameter's OpenAPI schema, so Swagger UI shows allowed values and ranges:
-
-```php
-'params' => [
-    'format' => ['in' => 'query', 'type' => 'string',  'enum' => ['svg', 'ascii']],
-    'scale'  => ['in' => 'query', 'type' => 'integer', 'minimum' => 4, 'maximum' => 64],
-],
-```
-
-Only `default` also affects runtime: a missing query param is replaced by it before the handler runs. `enum`, `minimum` and `maximum` are documentation only — the handler still validates its input.
-
 ### body
 
 Optional. Declares the JSON schema of the request body. Used as the OpenAPI `requestBody` schema and made available to the handler as `$body`:
@@ -761,7 +750,7 @@ Wires the API token system into a Dashboard application.
 | [`register()`](#apiaddon-register) | public static | `void` | Register the API addon. Initializes the schema, wires all DI bindings, discovers admin/user modules, and registers admin UI routes, user UI routes, and versioned API routes. |
 | [`registerAdminRoutes()`](#apiaddon-registeradminroutes) | private static | `void` | Register admin UI routes for API token and scope management. All routes are protected by AuthMiddleware, CsrfMiddleware, and RoleMiddleware(['admin']). Routes are mounted directly on $app (not via module discovery) because Dashboard::registerRoutes() runs before ApiAddon::register(). |
 | [`registerUserRoutes()`](#apiaddon-registeruserroutes) | private static | `void` | Register user-facing routes for "My API Tokens". All routes are protected by AuthMiddleware and CsrfMiddleware. Revoke verifies that the token belongs to the current user before deleting. |
-| [`registerApiRoutes()`](#apiaddon-registerapiroutes) | private static | `void` | Discover modules with an 'api' key and mount versioned route groups. Route definition keys: scopes — required Bearer token scopes openapi — documentation metadata (summary, description, tags, deprecated) params — path/query param declarations; drives type casting and OpenAPI parameters body — JSON schema of the request body; drives OpenAPI requestBody responses — success schema and error codes; drives OpenAPI responses and runtime error map handler — fn(array $params, mixed $body, ContainerInterface $c): array |
+| [`registerApiRoutes()`](#apiaddon-registerapiroutes) | private static | `void` | Discover modules with an 'api' key and mount versioned route groups. Route definition keys: scopes — required Bearer token scopes openapi — documentation metadata (summary, description, tags, deprecated) params — path/query param declarations; drives type casting and OpenAPI parameters (enum, default, minimum, maximum are copied into the parameter schema) body — JSON schema of the request body; drives OpenAPI requestBody responses — success schema and error codes; drives OpenAPI responses and runtime error map handler — fn(array $params, mixed $body, ContainerInterface $c): array |
 | [`castParams()`](#apiaddon-castparams) | private static | `array<string, mixed>` | Cast path and query parameters to their declared types. Path params from Slim args are always included in the output; query params are included only when declared in $paramDefs. Declared params are cast to their 'type' ('integer', 'number', 'boolean', or 'string'). |
 | [`buildApiResponse()`](#apiaddon-buildapiresponse) | private static | `ResponseInterface` | Build a PSR-7 response from a declarative handler result. Success keys: 'data' (payload), 'http' (status, default 200), 'message' (default from HTTP phrase). Error keys: 'error' (symbolic code), 'message' (override), 'field', 'detail'. Error codes are resolved against the route's responses declaration (entries with a 'code' key). For non-JSON responses, use the 'driver' key in the route definition instead. |
 | [`applyHeaders()`](#apiaddon-applyheaders) | private static | `ResponseInterface` | Apply an array of header name => value pairs to a PSR-7 response. |
@@ -778,7 +767,7 @@ Wires the API token system into a Dashboard application.
 
 #### `ApiAddon register()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L65)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L74)
 
 ```php
 public static function register(App $app, ContainerInterface $container, array $config): void
@@ -801,7 +790,7 @@ Initializes the schema, wires all DI bindings, discovers admin/user modules, and
 
 #### `ApiAddon registerAdminRoutes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L239)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L248)
 
 ```php
 private static function registerAdminRoutes(App $app, ContainerInterface $container, string $urlBasePath, string $adminPanelUrlPrefix): void
@@ -825,7 +814,7 @@ All routes are protected by AuthMiddleware, CsrfMiddleware, and RoleMiddleware([
 
 #### `ApiAddon registerUserRoutes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L416)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L425)
 
 ```php
 private static function registerUserRoutes(App $app, ContainerInterface $container, string $urlBasePath): void
@@ -848,7 +837,7 @@ All routes are protected by AuthMiddleware and CsrfMiddleware. Revoke verifies t
 
 #### `ApiAddon registerApiRoutes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L529)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L539)
 
 ```php
 private static function registerApiRoutes(App $app, ContainerInterface $container, string $apiPrefix, OpenApiRegistry $openApiReg): void
@@ -856,7 +845,7 @@ private static function registerApiRoutes(App $app, ContainerInterface $containe
 
 Discover modules with an 'api' key and mount versioned route groups.
 
-Route definition keys: scopes    — required Bearer token scopes openapi   — documentation metadata (summary, description, tags, deprecated) params    — path/query param declarations; drives type casting and OpenAPI parameters body      — JSON schema of the request body; drives OpenAPI requestBody responses — success schema and error codes; drives OpenAPI responses and runtime error map handler   — fn(array $params, mixed $body, ContainerInterface $c): array
+Route definition keys: scopes    — required Bearer token scopes openapi   — documentation metadata (summary, description, tags, deprecated) params    — path/query param declarations; drives type casting and OpenAPI parameters (enum, default, minimum, maximum are copied into the parameter schema) body      — JSON schema of the request body; drives OpenAPI requestBody responses — success schema and error codes; drives OpenAPI responses and runtime error map handler   — fn(array $params, mixed $body, ContainerInterface $c): array
 
 | Param | Type | Description |
 |---|---|---|
@@ -872,7 +861,7 @@ Route definition keys: scopes    — required Bearer token scopes openapi   — 
 
 #### `ApiAddon castParams()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L802)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L817)
 
 ```php
 private static function castParams(array $args, array $query, array $paramDefs): array
@@ -897,7 +886,7 @@ Path params from Slim args are always included in the output; query params are i
 
 #### `ApiAddon buildApiResponse()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L842)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L857)
 
 ```php
 private static function buildApiResponse(ResponseInterface $res, array $result, array $responses, ?array $pagination): ResponseInterface
@@ -925,7 +914,7 @@ Error codes are resolved against the route's responses declaration (entries with
 
 #### `ApiAddon applyHeaders()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L894)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L909)
 
 ```php
 private static function applyHeaders(ResponseInterface $response, array $headers): ResponseInterface
@@ -947,7 +936,7 @@ Apply an array of header name => value pairs to a PSR-7 response.
 
 #### `ApiAddon buildErrorMap()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L911)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L926)
 
 ```php
 private static function buildErrorMap(array $responses): array
@@ -970,7 +959,7 @@ Each response entry with a 'code' key becomes an error map entry: 'CODE' => ['ht
 
 #### `ApiAddon validateBody()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L935)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L950)
 
 ```php
 private static function validateBody(array $schema, mixed $parsed): ?array
@@ -994,7 +983,7 @@ Checks the root type and per-property types declared in 'properties'. Returns an
 
 #### `ApiAddon checkJsonType()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L972)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L987)
 
 ```php
 private static function checkJsonType(mixed $value, string $type): bool
@@ -1018,7 +1007,7 @@ Empty arrays are accepted for both 'array' and 'object' because PHP cannot disti
 
 #### `ApiAddon registerOpenApiRoute()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L999)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1014)
 
 ```php
 private static function registerOpenApiRoute(App $app, ContainerInterface $container, string $path, string $visibility): void
@@ -1042,7 +1031,7 @@ Visibility determines which middleware guards the endpoint: 'public'  — no aut
 
 #### `ApiAddon normalizeTokensForView()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1030)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1045)
 
 ```php
 private static function normalizeTokensForView(array $raw): array
@@ -1065,7 +1054,7 @@ Input shape: array<token_string, ['sub' => email, 'subject' => ?string, 'exp' =>
 
 #### `ApiAddon minimizeScopes()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1063)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1078)
 
 ```php
 private static function minimizeScopes(array $names): array
@@ -1088,7 +1077,7 @@ If the input contains 'notes:*', then 'notes:read' and 'notes:write' are redunda
 
 #### `ApiAddon generateToken()`
 
-[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1101)
+[source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-api/blob/main/src/ApiAddon.php#L1116)
 
 ```php
 private static function generateToken(int $bytes): string
