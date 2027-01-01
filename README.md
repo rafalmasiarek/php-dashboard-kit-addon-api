@@ -231,6 +231,17 @@ Declares path and query parameters. The `type` field drives both OpenAPI and run
 
 Supported types: `integer`, `number`, `boolean`, `string`.
 
+The optional keys `enum`, `default`, `minimum` and `maximum` are copied into the parameter's OpenAPI schema, so Swagger UI shows allowed values and ranges:
+
+```php
+'params' => [
+    'format' => ['in' => 'query', 'type' => 'string',  'enum' => ['svg', 'ascii']],
+    'scale'  => ['in' => 'query', 'type' => 'integer', 'minimum' => 4, 'maximum' => 64],
+],
+```
+
+Only `default` also affects runtime: a missing query param is replaced by it before the handler runs. `enum`, `minimum` and `maximum` are documentation only — the handler still validates its input.
+
 ### body
 
 Optional. Declares the JSON schema of the request body. Used as the OpenAPI `requestBody` schema and made available to the handler as `$body`:
